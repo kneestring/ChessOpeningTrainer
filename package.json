@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "esbuild quiz/Quiz.jsx --bundle --format=iife --jsx=automatic --minify --legal-comments=eof --outfile=quiz.bundle.js"
+    "build": "esbuild quiz/Quiz.jsx --bundle --format=iife --jsx=automatic --charset=utf8 --define:process.env.NODE_ENV=\\\"production\\\" --legal-comments=eof --outfile=quiz.bundle.js"
   },
   "dependencies": {
     "react": "19.3.1",

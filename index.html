@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf7">
+<title>First Moves — Chess Opening Trainer</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="trainer.js"></script>
+<script defer src="quiz.js"></script>
+</head>
+<body>
+<header>
+  <div class="masthead">
+    <strong>First Moves</strong>
+    <nav class="view-switch" aria-label="Trainer views">
+      <button id="show-practice" type="button" aria-controls="practice-view" aria-pressed="true">Practice</button>
+      <button id="show-quiz" type="button" aria-controls="quiz-view" aria-pressed="false">Quiz</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <div id="practice-view">
+    <h1>Practice</h1>
+    <div class="workspace">
+      <section class="play" aria-label="Practice board">
+        <div class="board-heading"><span class="turn"><span id="turn">White to move</span></span></div>
+        <div class="board-frame">
+          <div id="board" class="board" role="group" aria-label="Chessboard" aria-describedby="board-keys"></div>
+          <div id="hint-arrow" aria-hidden="true" hidden></div>
+        </div>
+        <span id="board-keys" class="sr-only">Use Left and Right Arrow to review moves. To move between squares, use Up or Down Arrow, or hold Shift with Left or Right Arrow.</span>
+        <div class="board-actions">
+          <button id="restart" type="button">Restart</button>
+          <div class="history-controls" role="group" aria-label="Review moves">
+            <button id="previous-move" type="button" aria-label="Previous move" title="Previous move (Left Arrow)">←</button>
+            <button id="next-move" type="button" aria-label="Next move" title="Next move (Right Arrow)">→</button>
+          </div>
+          <button id="hint" type="button" aria-pressed="false">Show hints</button>
+        </div>
+      </section>
+      <aside class="lesson" aria-label="Opening lesson">
+        <div class="lesson-top">
+          <div class="opening-controls">
+            <div>
+              <label class="field-label" for="opening">Opening</label>
+              <select id="opening"></select>
+            </div>
+            <div>
+              <label class="field-label" for="line">Line</label>
+              <select id="line"></select>
+            </div>
+          </div>
+          <div class="side-control">
+            <label class="field-label" for="practice-side">Play as</label>
+            <select id="practice-side"><option value="w">White</option><option value="b">Black</option></select>
+          </div>
+          <p id="description"></p>
+          <div class="modes" role="group" aria-label="Practice mode"><button id="learn" aria-pressed="true">Learn</button><button id="recall" aria-pressed="false">Recall</button></div>
+        </div>
+        <div class="instruction" aria-live="polite" aria-atomic="true">
+          <span class="completion-mark" aria-hidden="true">✓</span>
+          <strong id="status"></strong>
+          <p id="detail"></p>
+        </div>
+        <div class="moves"><span class="field-label">Played moves</span><ol id="history" aria-label="Move history"></ol></div>
+      </aside>
+    </div>
+  </div>
+  <section id="quiz-view" aria-labelledby="quiz-title" hidden>
+    <h1 id="quiz-title">Quiz</h1>
+    <div class="quiz-stage" id="quiz-setup">
+      <form id="quiz-start">
+        <fieldset>
+          <legend>Openings</legend>
+          <div id="quiz-openings" class="quiz-openings"></div>
+        </fieldset>
+        <div class="quiz-length">
+          <label class="field-label" for="quiz-length">Number of questions</label>
+          <div class="quiz-length-control">
+            <input type="number" id="quiz-length" min="1" step="1" value="5" required aria-describedby="quiz-count">
+            <span id="quiz-count" class="quiz-progress" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="quiz-actions">
+          <button class="primary-button" id="start-quiz" type="submit">Start quiz</button>
+        </div>
+      </form>
+    </div>
+    <div class="quiz-stage" id="quiz-round" hidden>
+      <div class="quiz-meta">
+        <span id="quiz-category"></span>
+        <button class="quiz-setup-link" id="quiz-change-openings" type="button">Quiz settings</button>
+      </div>
+      <h2 id="quiz-question" tabindex="-1"></h2>
+      <p id="quiz-progress" class="quiz-progress"></p>
+      <p class="quiz-notation" id="quiz-sequence" hidden></p>
+      <div class="quiz-question-body">
+        <div id="quiz-diagram" hidden></div>
+        <div id="quiz-choices" role="group" aria-labelledby="quiz-question" hidden></div>
+      </div>
+      <form id="quiz-notation-form" hidden>
+        <label for="quiz-move">Your move in algebraic notation</label>
+        <div class="quiz-actions">
+          <input id="quiz-move" type="text" required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12">
+          <button class="primary-button" id="quiz-check" type="submit">Check move</button>
+        </div>
+      </form>
+      <div class="quiz-feedback" id="quiz-feedback" hidden>
+        <h3 id="quiz-feedback-title" tabindex="-1"></h3>
+        <p id="quiz-explanation"></p>
+      </div>
+      <div class="quiz-actions" id="quiz-advance" hidden>
+        <button class="primary-button" id="quiz-next" type="button">Next question</button>
+      </div>
+    </div>
+    <div class="quiz-stage" id="quiz-results" hidden>
+      <h2 id="quiz-score" tabindex="-1"></h2>
+      <ul id="quiz-breakdown" class="quiz-breakdown"></ul>
+      <div class="quiz-actions"><button class="primary-button" id="quiz-again" type="button">New quiz</button></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

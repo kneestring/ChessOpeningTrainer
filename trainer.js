@@ -487,4 +487,15 @@ for (const id of ['learn', 'recall']) {
   });
 }
 
+for (const view of ['practice', 'quiz']) {
+  $('show-' + view).addEventListener('click', () => {
+    for (const name of ['practice', 'quiz']) {
+      $(name + '-view').hidden = name !== view;
+      $('show-' + name).setAttribute('aria-pressed', String(name === view));
+    }
+  });
+}
+
+const quizChess = {openings, files, roles, glyphs, playMove, startingPosition};
+
 changeOpening();

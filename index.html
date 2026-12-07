@@ -7,7 +7,7 @@
 <title>First Moves — Chess Opening Trainer</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="trainer.js"></script>
-<script defer src="quiz.js"></script>
+<script defer src="quiz.bundle.js"></script>
 </head>
 <body>
 <header>
@@ -67,59 +67,7 @@
       </aside>
     </div>
   </div>
-  <section id="quiz-view" aria-labelledby="quiz-title" hidden>
-    <h1 id="quiz-title">Quiz</h1>
-    <div class="quiz-stage" id="quiz-setup">
-      <form id="quiz-start">
-        <fieldset>
-          <legend>Openings</legend>
-          <div id="quiz-openings" class="quiz-openings"></div>
-        </fieldset>
-        <div class="quiz-length">
-          <label class="field-label" for="quiz-length">Number of questions</label>
-          <div class="quiz-length-control">
-            <input type="number" id="quiz-length" min="1" step="1" value="5" required aria-describedby="quiz-count">
-            <span id="quiz-count" class="quiz-progress" aria-live="polite"></span>
-          </div>
-        </div>
-        <div class="quiz-actions">
-          <button class="primary-button" id="start-quiz" type="submit">Start quiz</button>
-        </div>
-      </form>
-    </div>
-    <div class="quiz-stage" id="quiz-round" hidden>
-      <div class="quiz-meta">
-        <span id="quiz-category"></span>
-        <button class="quiz-setup-link" id="quiz-change-openings" type="button">Quiz settings</button>
-      </div>
-      <h2 id="quiz-question" tabindex="-1"></h2>
-      <p id="quiz-progress" class="quiz-progress"></p>
-      <p class="quiz-notation" id="quiz-sequence" hidden></p>
-      <div class="quiz-question-body">
-        <div id="quiz-diagram" hidden></div>
-        <div id="quiz-choices" role="group" aria-labelledby="quiz-question" hidden></div>
-      </div>
-      <form id="quiz-notation-form" hidden>
-        <label for="quiz-move">Your move in algebraic notation</label>
-        <div class="quiz-actions">
-          <input id="quiz-move" type="text" required autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12">
-          <button class="primary-button" id="quiz-check" type="submit">Check move</button>
-        </div>
-      </form>
-      <div class="quiz-feedback" id="quiz-feedback" hidden>
-        <h3 id="quiz-feedback-title" tabindex="-1"></h3>
-        <p id="quiz-explanation"></p>
-      </div>
-      <div class="quiz-actions" id="quiz-advance" hidden>
-        <button class="primary-button" id="quiz-next" type="button">Next question</button>
-      </div>
-    </div>
-    <div class="quiz-stage" id="quiz-results" hidden>
-      <h2 id="quiz-score" tabindex="-1"></h2>
-      <ul id="quiz-breakdown" class="quiz-breakdown"></ul>
-      <div class="quiz-actions"><button class="primary-button" id="quiz-again" type="button">New quiz</button></div>
-    </div>
-  </section>
+  <section id="quiz-view" aria-labelledby="quiz-title" hidden></section>
 </main>
 </body>
 </html>

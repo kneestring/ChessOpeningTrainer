@@ -4,7 +4,7 @@ First Moves is a browser-based chess opening trainer. Practice as White or Black
 
 ## Get started
 
-Download or clone this repository and open `index.html` in a browser. The trainer runs offline and needs no installation or build step.
+Download or clone this repository and open `index.html` in a browser. The trainer runs offline with the included quiz bundle.
 
 ## Practice
 
@@ -24,9 +24,20 @@ Select the openings to include and set the number of questions. A round defaults
 
 Questions cover the next move in algebraic notation, opening plans, true-or-false facts, board positions, and matching a move sequence to a branch of the opening tree. Each answer includes an explanation. The results show your score by opening.
 
+## Build the quiz
+
+The Quiz view uses React. After editing the files in `quiz/`, run these commands from the project directory to regenerate `quiz.bundle.js`.
+
+```sh
+npm ci
+npm run build
+```
+
 ## Project files
 
 - `index.html` contains the Practice and Quiz views.
 - `trainer.js` contains the opening lines, board logic, and practice controls.
-- `quiz.js` contains the question bank, quiz controls, and opening tree.
+- `quiz/Quiz.jsx` contains the quiz interface and its React state.
+- `quiz/questions.js` contains the question bank, round selection, and notation helpers.
+- `quiz.bundle.js` is the generated script for running the quiz offline.
 - `style.css` contains the shared styles.

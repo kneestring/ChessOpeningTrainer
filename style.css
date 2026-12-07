@@ -149,7 +149,7 @@ button.square:hover, .square.last { background: #c3c8a6; }
 }
 .history-controls button { min-width: 34px; padding-inline: 6px; }
 .board-actions button:hover:enabled, .modes button:hover, .quiz-choice:hover:enabled { background: var(--tint); }
-#hint[aria-pressed="true"], .modes button[aria-pressed="true"] {
+.modes button[aria-pressed="true"] {
   border-color: #9ba99b;
   background: var(--tint);
   color: var(--accent);

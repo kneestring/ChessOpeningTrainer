@@ -400,7 +400,7 @@ let positions;
 let ply;
 let viewedPly;
 let selected;
-let hintsEnabled = false;
+let hintedPly;
 let error;
 let replyTimer;
 let mode = 'learn';
@@ -472,7 +472,8 @@ function render() {
   const next = moves[viewedPly];
   const complete = !next;
   const firstTurn = ply < 2;
-  renderHintArrow(hintsEnabled && !reviewing && !waitingForReply ? next : undefined);
+  const showHint = hintedPly === viewedPly && !reviewing && !waitingForReply;
+  renderHintArrow(showHint ? next : undefined);
   const last = moves[viewedPly - 1];
   for (const {name, button, piece} of squares) {
     const occupant = position[name];
@@ -486,8 +487,7 @@ function render() {
   const turn = $('turn');
   turn.textContent = complete ? 'Line complete' : `${toMove} to move`;
   turn.parentElement.classList.toggle('complete', complete);
-  $('hint').disabled = reviewing || !next;
-  $('hint').setAttribute('aria-pressed', String(hintsEnabled));
+  $('hint').disabled = reviewing || waitingForReply || !next;
   $('previous-move').disabled = viewedPly === 0;
   $('next-move').disabled = !reviewing;
   for (const [index, item] of Array.from($('history').children).entries()) {
@@ -508,8 +508,8 @@ function render() {
     detail = '';
   } else if (error) {
     status = 'Try again';
-    detail = hintsEnabled ? `Play ${next[2]}. ${next[3]}` : 'That move isn’t in this practice line.';
-  } else if (hintsEnabled || (mode === 'learn' && !firstTurn)) {
+    detail = showHint ? `Play ${next[2]}. ${next[3]}` : 'That move isn’t in this practice line.';
+  } else if (showHint || (mode === 'learn' && !firstTurn)) {
     status = `Play ${next[2]}`;
     detail = next[3];
   } else {
@@ -582,6 +582,7 @@ function viewPosition(targetPly) {
   clearTimeout(replyTimer);
   replyTimer = undefined;
   viewedPly = targetPly;
+  hintedPly = undefined;
   selected = null;
   error = false;
   if (viewedPly === ply) queueReply();
@@ -612,6 +613,7 @@ function reset() {
   positions = [startingPosition()];
   ply = 0;
   viewedPly = 0;
+  hintedPly = undefined;
   $('history').replaceChildren();
   selected = null;
   error = false;
@@ -678,7 +680,8 @@ $('restart').addEventListener('click', reset);
 $('previous-move').addEventListener('click', () => viewPosition(viewedPly - 1));
 $('next-move').addEventListener('click', () => viewPosition(viewedPly + 1));
 $('hint').addEventListener('click', () => {
-  hintsEnabled = !hintsEnabled;
+  if ($('hint').disabled) return;
+  hintedPly = ply;
   render();
 });
 

@@ -8,7 +8,7 @@ Download or clone this repository and open `index.html` in a browser. The traine
 
 ## Practice
 
-Choose an opening and line, then pick a side. Use **Learn** for move guidance or **Recall** to play from memory. Turn on **Show hints** to see an arrow and a tip on each of your turns.
+Choose an opening and line, then pick a side. Use **Learn** for move guidance or **Recall** to play from memory. Click **Show hint** for an arrow and tip for your current move.
 
 Use **←** and **→** to review one move at a time, or click an entry under **Played moves** to jump to that position. Return to the latest move to resume practice. With keyboard focus on the board, use Up and Down Arrow or hold Shift with Left or Right Arrow to move between squares.
 

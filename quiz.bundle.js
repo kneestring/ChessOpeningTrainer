@@ -14686,6 +14686,114 @@
         ["c8", "g6"],
         "Black has developed the c8 bishop to f5, outside the pawn chain."
       ]
+    },
+    sicilian: {
+      notation: [["najdorf", 9], ["dragon", 9], ["alapin", 3]],
+      ideas: [
+        [
+          "Why does Black play 5...a6 in the Najdorf?",
+          "To control b5 and prepare ...b5",
+          ["To protect the d6 pawn", "To open a diagonal for the bishop on f8"],
+          "The a6 pawn takes b5 away from White’s pieces and supports a later ...b5 pawn push."
+        ],
+        [
+          "What is Black preparing with 5...g6 in the Dragon?",
+          "To develop the bishop on g7",
+          ["To place a knight on g5", "To move the queen to h4"],
+          "Moving the g-pawn clears g7 for the f8 bishop, which can then influence the center along the long diagonal."
+        ],
+        [
+          "What is the trade-off of 2.c3 in the Alapin?",
+          "It supports d4 but takes c3 away from the b1 knight",
+          ["It protects e4 but blocks the bishop on f1", "It attacks c5 but gives up control of d4"],
+          "From c3 the pawn can support a d4 push. The b1 knight must wait or develop to another square."
+        ]
+      ],
+      fact: [
+        "True or false: The Najdorf and Dragon lines taught here follow the same move order through 5.Nc3.",
+        "True",
+        "After 5.Nc3, Black plays 5...a6 in the Najdorf and 5...g6 in the Dragon."
+      ],
+      position: [
+        "dragon",
+        12,
+        "Where did Black fianchetto the dark-squared bishop?",
+        "g7",
+        ["g6", "f8"],
+        "Black played ...g6 to clear g7 and then moved the bishop there with 6...Bg7."
+      ]
+    },
+    vienna: {
+      notation: [["vienna-gambit", 5], ["stanley", 6], ["max-lange", 3]],
+      ideas: [
+        [
+          "Why does Black answer 3.f4 with 3...d5 in this Vienna Gambit line?",
+          "To counterattack White’s e4 pawn in the center",
+          ["To pin the c3 knight", "To defend the f6 knight with a pawn"],
+          "The d-pawn attacks e4. After White captures on e5, the f6 knight can take on e4."
+        ],
+        [
+          "Why is f7 vulnerable after White plays Qh5 in this Stanley line?",
+          "The queen and bishop both attack f7",
+          ["The c3 knight pins the f7 pawn", "Black’s king has already castled queenside"],
+          "The queen attacks f7 from h5 and the bishop supports the attack from c4. Black’s ...Nd6 adds a defender."
+        ],
+        [
+          "What does Black’s 2...Nc6 accomplish in the Max Lange Defense?",
+          "It develops a knight and defends e5",
+          ["It attacks White’s e4 pawn directly", "It clears the way for kingside castling"],
+          "The knight moves from b8 to c6, where it protects Black’s e5 pawn."
+        ]
+      ],
+      fact: [
+        "True or false: In the Vienna Game move order taught here, White plays 2.Nf3.",
+        "False",
+        "White plays 2.Nc3, developing the queenside knight and keeping the f-pawn free to move."
+      ],
+      position: [
+        "stanley",
+        8,
+        "Which black piece is defending f7 besides the king?",
+        "The knight on d6",
+        ["The knight on b8", "The bishop on f8"],
+        "After 4...Nd6, the knight can jump from d6 to f7 if White captures there."
+      ]
+    },
+    "kings-indian": {
+      notation: [["kid-classical", 8], ["samisch", 10], ["four-pawns", 11]],
+      ideas: [
+        [
+          "What is Black’s goal with 6...e5 in this King’s Indian Classical line?",
+          "To challenge White’s d4 pawn",
+          ["To block the bishop on g7 permanently", "To attack the knight on c3 directly"],
+          "Black lets White build a broad center, then uses ...e5 to put pressure on it."
+        ],
+        [
+          "What is the trade-off of 5.f3 in the Sämisch?",
+          "It supports e4 but takes f3 away from the g1 knight",
+          ["It opens the f-file but weakens the d4 pawn", "It wins a pawn but blocks the c1 bishop"],
+          "The f3 pawn reinforces e4. The g1 knight has to find another square, often e2 after the bishop develops."
+        ],
+        [
+          "Why does Black play 6...c5 in this Four Pawns Attack line?",
+          "To attack the d4 pawn before White advances further",
+          ["To protect the f6 knight", "To stop White from castling kingside"],
+          "Black challenges the broad pawn center with ...c5. After White advances to d5, ...e6 attacks it again."
+        ]
+      ],
+      fact: [
+        "True or false: In all three King’s Indian lines taught here, Black develops the f8 bishop to g7.",
+        "True",
+        "All three lines share 3...Bg7 before branching on White’s fifth move."
+      ],
+      position: [
+        "four-pawns",
+        9,
+        "Which squares hold White’s four advanced pawns?",
+        "c4, d4, e4, and f4",
+        ["c4, d4, e4, and f3", "c3, d4, e4, and f4"],
+        "White’s 5.f4 adds the f-pawn to the three pawns already on c4, d4, and e4."
+      ]
     }
   };
   var categories = {
@@ -14878,10 +14986,21 @@
       groups.get(move).push(line);
     }
     return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { className: "quiz-branches", children: [...groups].map(([move, group]) => {
-      const edge = move ? notation([group[0].moves[index]], firstPly + index) : "";
+      const shared = [];
+      let nextIndex = index;
+      if (move) {
+        const firstLine = group[0].moves;
+        shared.push(firstLine[nextIndex++]);
+        if (group.length > 1) {
+          while (firstLine[nextIndex] && group.every((line) => line.moves[nextIndex]?.[2] === firstLine[nextIndex][2])) {
+            shared.push(firstLine[nextIndex++]);
+          }
+        }
+      }
+      const edge = notation(shared, firstPly + index);
       return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: group.length === 1 || !move ? group.map((line) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnswerChoice, { ...choice, label: line.name, prefix: edge }, line.id)) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "tree-fork tree-move", children: edge }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OpeningBranches, { lines: group, index: index + 1, firstPly, choice })
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OpeningBranches, { lines: group, index: nextIndex, firstPly, choice })
       ] }) }, move ?? "end");
     }) });
   }

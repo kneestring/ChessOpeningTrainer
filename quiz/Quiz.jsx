@@ -108,14 +108,25 @@ function OpeningBranches({lines, index, firstPly, choice}) {
   return (
     <ul className="quiz-branches">
       {[...groups].map(([move, group]) => {
-        const edge = move ? notation([group[0].moves[index]], firstPly + index) : '';
+        const shared = [];
+        let nextIndex = index;
+        if (move) {
+          const firstLine = group[0].moves;
+          shared.push(firstLine[nextIndex++]);
+          if (group.length > 1) {
+            while (firstLine[nextIndex] && group.every(line => line.moves[nextIndex]?.[2] === firstLine[nextIndex][2])) {
+              shared.push(firstLine[nextIndex++]);
+            }
+          }
+        }
+        const edge = notation(shared, firstPly + index);
         return (
           <li key={move ?? 'end'}>
             {group.length === 1 || !move
               ? group.map(line => <AnswerChoice key={line.id} {...choice} label={line.name} prefix={edge} />)
               : <>
                   <span className="tree-fork tree-move">{edge}</span>
-                  <OpeningBranches lines={group} index={index + 1} firstPly={firstPly} choice={choice} />
+                  <OpeningBranches lines={group} index={nextIndex} firstPly={firstPly} choice={choice} />
                 </>}
           </li>
         );

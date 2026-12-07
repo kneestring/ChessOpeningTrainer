@@ -1,3 +1,13 @@
+const openSicilianMoves = [
+  ['g1', 'f3', 'Nf3', 'Develop the knight and prepare to play d4.'],
+  ['d7', 'd6', 'd6', 'Control e5 and open a diagonal for the light-squared bishop.'],
+  ['d2', 'd4', 'd4', 'Challenge the c5 pawn and open the center.'],
+  ['c5', 'd4', 'cxd4', 'Trade your c-pawn for White’s central d-pawn.'],
+  ['f3', 'd4', 'Nxd4', 'Recapture with the knight and bring it into the center.'],
+  ['g8', 'f6', 'Nf6', 'Develop the knight with an attack on e4.'],
+  ['b1', 'c3', 'Nc3', 'Develop your second knight and defend e4.'],
+];
+
 const openings = [
   {
     id: 'italian',
@@ -178,6 +188,200 @@ const openings = [
           ['f5', 'g6', 'Bg6', 'Keep the bishop on the diagonal while stepping out of attack.'],
           ['h2', 'h4', 'h4', 'Gain space and prepare to push h5 against the bishop.'],
           ['h7', 'h6', 'h6', 'Give your bishop a retreat square on h7.'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sicilian',
+    name: 'Sicilian Defense',
+    defaultSide: 'b',
+    start: [
+      ['e2', 'e4', 'e4', 'Take space and control d5 and f5.'],
+      ['c7', 'c5', 'c5', 'Use a flank pawn to control the central d4 square.'],
+    ],
+    lines: [
+      {
+        id: 'najdorf',
+        name: 'Najdorf Variation',
+        description: {
+          w: 'Open the center with d4 and develop your kingside bishop to e2.',
+          b: 'Control b5 with a6, then use e5 to gain space and drive away the d4 knight.',
+        },
+        moves: [
+          ...openSicilianMoves,
+          ['a7', 'a6', 'a6', 'Control b5 and prepare for queenside expansion with ...b5.'],
+          ['f1', 'e2', 'Be2', 'Develop the bishop and clear the way for kingside castling.'],
+          ['e7', 'e5', 'e5', 'Gain space and attack the knight on d4.'],
+        ],
+      },
+      {
+        id: 'dragon',
+        name: 'Dragon Variation',
+        description: {
+          w: 'Develop the bishop to e3 and use f3 to reinforce e4.',
+          b: 'Fianchetto the bishop on g7 and castle kingside.',
+        },
+        moves: [
+          ...openSicilianMoves,
+          ['g7', 'g6', 'g6', 'Clear g7 for the dark-squared bishop.'],
+          ['c1', 'e3', 'Be3', 'Develop the bishop and defend the knight on d4.'],
+          ['f8', 'g7', 'Bg7', 'Develop the bishop on the long diagonal.'],
+          ['f2', 'f3', 'f3', 'Reinforce e4 and take away g4 from Black’s knight.'],
+          ['e8', 'g8', 'O-O', 'Castle kingside to bring your king to safety.', ['h8', 'f8']],
+        ],
+      },
+      {
+        id: 'alapin',
+        name: 'Alapin Variation',
+        description: {
+          w: 'Prepare to build a pawn center with c3 and d4.',
+          b: 'Challenge e4 with d5, then develop with pressure on White’s center.',
+        },
+        moves: [
+          ['c2', 'c3', 'c3', 'Prepare a supported d4 push.'],
+          ['d7', 'd5', 'd5', 'Challenge White’s e4 pawn right away.'],
+          ['e4', 'd5', 'exd5', 'Resolve the central pawn tension by capturing on d5.'],
+          ['d8', 'd5', 'Qxd5', 'Recapture on d5. White’s pawn on c3 blocks the knight’s usual route there.'],
+          ['d2', 'd4', 'd4', 'Use the support of your c3 pawn to challenge c5.'],
+          ['g8', 'f6', 'Nf6', 'Develop the knight and control e4.'],
+          ['g1', 'f3', 'Nf3', 'Develop your knight and support d4.'],
+          ['c8', 'g4', 'Bg4', 'Develop the bishop and pin the knight to the queen.'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'vienna',
+    name: 'Vienna Game',
+    defaultSide: 'w',
+    start: [
+      ['e2', 'e4', 'e4', 'Take space and open a diagonal for your kingside bishop.'],
+      ['e7', 'e5', 'e5', 'Match White’s claim on the center.'],
+      ['b1', 'c3', 'Nc3', 'Develop the queenside knight while keeping the f-pawn free to advance.'],
+    ],
+    lines: [
+      {
+        id: 'vienna-gambit',
+        name: 'Vienna Gambit',
+        description: {
+          w: 'Challenge Black’s e5 pawn with f4, then develop after the center opens.',
+          b: 'Meet f4 with d5 and use your kingside knight to capture on e4.',
+        },
+        moves: [
+          ['g8', 'f6', 'Nf6', 'Develop your knight and put pressure on e4.'],
+          ['f2', 'f4', 'f4', 'Challenge the pawn on e5 and offer your f-pawn.'],
+          ['d7', 'd5', 'd5', 'Counter in the center and attack the e4 pawn.'],
+          ['f4', 'e5', 'fxe5', 'Capture on e5 and attack the knight on f6.'],
+          ['f6', 'e4', 'Nxe4', 'Move your attacked knight into the center and capture on e4.'],
+          ['g1', 'f3', 'Nf3', 'Develop the kingside knight and reinforce e5.'],
+          ['e4', 'c3', 'Nxc3', 'Exchange your central knight for White’s queenside knight.'],
+          ['d2', 'c3', 'dxc3', 'Recapture and open a diagonal for the bishop on c1.'],
+        ],
+      },
+      {
+        id: 'stanley',
+        name: 'Stanley Variation',
+        description: {
+          w: 'Develop the bishop to c4 and use Qh5 to threaten f7 if Black takes on e4.',
+          b: 'If you capture on e4, use Nd6 to defend f7 and attack the bishop on c4.',
+        },
+        moves: [
+          ['g8', 'f6', 'Nf6', 'Develop the knight and attack the e4 pawn.'],
+          ['f1', 'c4', 'Bc4', 'Develop the bishop and put pressure on f7.'],
+          ['f6', 'e4', 'Nxe4', 'Take the e4 pawn. Be ready to defend f7 after White’s queen move.'],
+          ['d1', 'h5', 'Qh5', 'Threaten Qxf7 mate with support from the bishop on c4.'],
+          ['e4', 'd6', 'Nd6', 'Protect f7 and attack the bishop on c4.'],
+          ['c4', 'b3', 'Bb3', 'Retreat the attacked bishop while keeping it aimed at f7.'],
+          ['b8', 'c6', 'Nc6', 'Develop your queenside knight and defend e5.'],
+        ],
+      },
+      {
+        id: 'max-lange',
+        name: 'Max Lange Defense',
+        description: {
+          w: 'Develop to c4, support e4 with d3, and bring out your kingside knight.',
+          b: 'Support e5 with Nc6, then develop your remaining knight and kingside bishop.',
+        },
+        moves: [
+          ['b8', 'c6', 'Nc6', 'Develop the queenside knight and defend e5.'],
+          ['f1', 'c4', 'Bc4', 'Develop the bishop and aim at f7.'],
+          ['g8', 'f6', 'Nf6', 'Bring out your second knight and attack e4.'],
+          ['d2', 'd3', 'd3', 'Reinforce e4 and open a diagonal for the bishop on c1.'],
+          ['f8', 'c5', 'Bc5', 'Develop the kingside bishop and put pressure on f2.'],
+          ['g1', 'f3', 'Nf3', 'Develop your second knight and clear the way to castle.'],
+          ['d7', 'd6', 'd6', 'Reinforce e5 and free the light-squared bishop.'],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'kings-indian',
+    name: 'King’s Indian Defense',
+    defaultSide: 'b',
+    start: [
+      ['d2', 'd4', 'd4', 'Claim space with your queen’s pawn.'],
+      ['g8', 'f6', 'Nf6', 'Develop the knight and control e4.'],
+      ['c2', 'c4', 'c4', 'Gain queenside space and control d5.'],
+      ['g7', 'g6', 'g6', 'Prepare to develop the bishop on g7.'],
+      ['b1', 'c3', 'Nc3', 'Develop the knight and prepare e4.'],
+      ['f8', 'g7', 'Bg7', 'Fianchetto the bishop to put it on the long diagonal.'],
+      ['e2', 'e4', 'e4', 'Build a broad pawn center alongside d4 and c4.'],
+      ['d7', 'd6', 'd6', 'Control e5 and prepare to challenge White’s center.'],
+    ],
+    lines: [
+      {
+        id: 'kid-classical',
+        name: 'King’s Indian Classical Variation',
+        description: {
+          w: 'Develop your kingside pieces, castle, and use d5 to gain space.',
+          b: 'Castle before challenging the center with e5, then regroup after d5.',
+        },
+        moves: [
+          ['g1', 'f3', 'Nf3', 'Develop the knight and support d4.'],
+          ['e8', 'g8', 'O-O', 'Castle kingside before opening the center.', ['h8', 'f8']],
+          ['f1', 'e2', 'Be2', 'Develop the bishop and clear the way to castle.'],
+          ['e7', 'e5', 'e5', 'Challenge White’s pawn on d4.'],
+          ['e1', 'g1', 'O-O', 'Bring your king to safety on the kingside.', ['h1', 'f1']],
+          ['b8', 'c6', 'Nc6', 'Develop the knight and increase pressure on d4.'],
+          ['d4', 'd5', 'd5', 'Close the center and attack the knight on c6.'],
+          ['c6', 'e7', 'Ne7', 'Retreat the knight and keep it available for kingside play.'],
+        ],
+      },
+      {
+        id: 'samisch',
+        name: 'Sämisch Variation',
+        description: {
+          w: 'Use f3 to reinforce e4, then develop the bishop to e3 and queen to d2.',
+          b: 'Castle, challenge the center with e5, then use c6 to pressure d5.',
+        },
+        moves: [
+          ['f2', 'f3', 'f3', 'Reinforce e4 and take control of g4.'],
+          ['e8', 'g8', 'O-O', 'Castle kingside before challenging the center.', ['h8', 'f8']],
+          ['c1', 'e3', 'Be3', 'Develop the bishop and support d4.'],
+          ['e7', 'e5', 'e5', 'Challenge White’s d4 pawn.'],
+          ['d4', 'd5', 'd5', 'Gain space and close the center.'],
+          ['c7', 'c6', 'c6', 'Put pressure on the advanced d5 pawn.'],
+          ['d1', 'd2', 'Qd2', 'Support the bishop on e3 and clear d1 for possible queenside castling.'],
+        ],
+      },
+      {
+        id: 'four-pawns',
+        name: 'Four Pawns Attack',
+        description: {
+          w: 'Add f4 to your broad pawn center, then develop behind your space advantage.',
+          b: 'Castle and attack White’s center with c5 and e6 before it advances further.',
+        },
+        moves: [
+          ['f2', 'f4', 'f4', 'Add a fourth pawn to your center and prepare possible expansion with e5.'],
+          ['e8', 'g8', 'O-O', 'Castle kingside so you can challenge the center.', ['h8', 'f8']],
+          ['g1', 'f3', 'Nf3', 'Develop the knight and reinforce d4.'],
+          ['c7', 'c5', 'c5', 'Challenge White’s center with a direct attack on d4.'],
+          ['d4', 'd5', 'd5', 'Gain space and keep your center intact.'],
+          ['e7', 'e6', 'e6', 'Challenge the d5 pawn with a second pawn break.'],
+          ['f1', 'e2', 'Be2', 'Develop the bishop and prepare to castle kingside.'],
+          ['e6', 'd5', 'exd5', 'Trade your e-pawn for White’s advanced d-pawn.'],
+          ['c4', 'd5', 'cxd5', 'Recapture and keep a pawn on d5.'],
         ],
       },
     ],

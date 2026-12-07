@@ -17,6 +17,9 @@ Use **←** and **→** to review one move at a time, or click an entry under **
 | Italian Game | Giuoco Piano, Giuoco Pianissimo, Two Knights Defense |
 | Queen’s Gambit | Declined, Accepted, Slav Defense |
 | Caro-Kann Defense | Advance, Exchange, Classical |
+| Sicilian Defense | Najdorf, Dragon, Alapin |
+| Vienna Game | Vienna Gambit, Stanley, Max Lange Defense |
+| King’s Indian Defense | Classical, Sämisch, Four Pawns Attack |
 
 ## Quiz
 
@@ -41,3 +44,4 @@ npm run build
 - `quiz/questions.js` contains the question bank, round selection, and notation helpers.
 - `quiz.bundle.js` is the generated script for running the quiz offline.
 - `style.css` contains the shared styles.
+- `fonts/` contains the font files and their licenses for offline use.
